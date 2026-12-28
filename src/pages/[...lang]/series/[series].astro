@@ -1,0 +1,17 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Chapters from '../../../components/Chapters.astro';
+import { series, seriesIds } from '../../../series';
+import { langPaths, listPosts } from '../../../site';
+export const getStaticPaths = () =>
+  langPaths().flatMap(({ params, props }) =>
+    seriesIds.map((id) => ({ params: { ...params, series: id }, props: { ...props, id } })),
+  );
+const { lang, id } = Astro.props;
+const { title, description } = series[id];
+---
+<Base lang={lang} title={title[lang]} description={description[lang]} path={`/series/${id}/`}>
+  <h1>{title[lang]}</h1>
+  <p class="lead">{description[lang]}</p>
+  <Chapters id={id} posts={await listPosts(lang)} lang={lang} topics />
+</Base>

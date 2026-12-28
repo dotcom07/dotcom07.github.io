@@ -1,0 +1,55 @@
+---
+import '../styles/global.css';
+import { href, ui, type Lang } from '../site';
+
+interface Props {
+  lang: Lang;
+  title?: string;
+  description?: string;
+  /** Path without the language prefix, e.g. `/about/`. */
+  path: string;
+  /** False when this page has no version in the other language. */
+  translated?: boolean;
+}
+const { lang, title, description, path, translated = true } = Astro.props;
+const t = ui[lang];
+const other: Lang = lang === 'en' ? 'ko' : 'en';
+const abs = (l: Lang) => new URL(href(l, path), Astro.site).href;
+const fullTitle = title ? `${title} | Sungje Park` : 'Sungje Park';
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description ?? t.tagline} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description ?? t.tagline} />
+    <meta property="og:url" content={abs(lang)} />
+    <link rel="icon" href="data:," />
+    <link rel="canonical" href={abs(lang)} />
+    {translated && <link rel="alternate" hreflang="en" href={abs('en')} />}
+    {translated && <link rel="alternate" hreflang="ko" href={abs('ko')} />}
+    <link rel="alternate" type="application/rss+xml" title="Sungje Park" href={href(lang, '/rss.xml')} />
+  </head>
+  <body>
+    <a class="skip" href="#main">{t.skip}</a>
+    <header class="site">
+      <a class="name" href={href(lang, '/')}>Sungje Park</a>
+      <nav>
+        <a href={href(lang, '/writing/')} aria-current={path === '/writing/' ? 'page' : undefined}>{t.writing}</a>
+        <a href={href(lang, '/about/')} aria-current={path === '/about/' ? 'page' : undefined}>{t.about}</a>
+        <a class="lang" href={href(other, translated ? path : '/writing/')} hreflang={other} lang={other}>
+          {other === 'ko' ? '한국어' : 'English'}
+        </a>
+      </nav>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="site">
+      <a href="https://github.com/dotcom07">GitHub</a>
+      <a href={href(lang, '/rss.xml')}>{t.feed}</a>
+    </footer>
+  </body>
+</html>

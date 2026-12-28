@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import Chapters from '../../components/Chapters.astro';
+import PostList from '../../components/PostList.astro';
+import { series, seriesIds } from '../../series';
+import { href, langPaths, listPosts, ui } from '../../site';
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props;
+const t = ui[lang];
+const posts = await listPosts(lang);
+---
+<Base lang={lang} path="/">
+  <h1>{t.tagline}</h1>
+  <p class="lead">{t.intro}</p>
+  {posts.length > 0 && (
+    <section>
+      <h2>{t.recent}</h2>
+      <PostList posts={posts.slice(0, 5)} lang={lang} />
+    </section>
+  )}
+  {seriesIds.map((id) => (
+    <section class="series">
+      <h2><a href={href(lang, `/series/${id}/`)}>{series[id].title[lang]}</a></h2>
+      <p>{series[id].description[lang]}</p>
+      <Chapters id={id} posts={posts} lang={lang} />
+    </section>
+  ))}
+</Base>

@@ -1,0 +1,110 @@
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#fdfdfc, #15181a);
+  --ink: light-dark(#1b1f21, #dfe3e2);
+  --muted: light-dark(#5b6467, #97a1a2);
+  --rule: light-dark(#dcdfdd, #2e3436);
+  --panel: light-dark(#f4f5f3, #1c2022);
+  --accent: light-dark(#0a6a55, #6cc7ad);
+  --ui: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --measure: 42rem;
+}
+:lang(en) {
+  --text: Charter, 'Bitstream Charter', 'Sitka Text', Cambria, Georgia, serif;
+}
+/* Latin serifs next to a fallback Hangul face look mismatched, so Korean is set in one sans. */
+:lang(ko) {
+  --text: 'Apple SD Gothic Neo', Pretendard, 'Noto Sans KR', 'Malgun Gothic', system-ui, sans-serif;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 0 1.25rem;
+  background: var(--bg);
+  color: var(--ink);
+  font: 1.125rem/1.65 var(--text);
+  overflow-wrap: break-word;
+}
+:lang(ko) body { font-size: 1.0625rem; line-height: 1.8; }
+header.site, main, footer.site { max-width: var(--measure); margin-inline: auto; }
+[lang] { font-family: var(--text); }
+a { color: var(--accent); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.skip { position: absolute; left: -999rem; }
+.skip:focus { left: 1rem; top: 1rem; background: var(--bg); padding: 0.5rem; }
+
+header.site {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
+  gap: 0.25rem 1.5rem; padding-block: 1.75rem 3.5rem;
+}
+header.site nav { display: flex; gap: 1.25rem; }
+header.site a, footer.site a, small, .kicker, .toc, .near { font-family: var(--ui); }
+header.site a { color: var(--ink); text-decoration: none; font-size: 0.95rem; padding-block: 0.25rem; }
+header.site a:hover, header.site a[aria-current] { text-decoration: underline; }
+header.site .name { font-weight: 650; }
+header.site .lang { color: var(--accent); }
+footer.site {
+  display: flex; gap: 1.25rem; margin-top: 5rem; padding-block: 1.5rem 3rem;
+  border-top: 1px solid var(--rule); font-size: 0.9rem;
+}
+
+h1, h2, h3, h4 { line-height: 1.25; text-wrap: balance; }
+h1 { font-size: clamp(1.75rem, 1.4rem + 1.6vw, 2.3rem); letter-spacing: -0.012em; margin: 0 0 1rem; }
+h2 { font-size: 1.45rem; margin: 3rem 0 0.75rem; }
+h3 { font-size: 1.15rem; margin: 2rem 0 0.5rem; }
+.lead { color: var(--muted); margin: 0 0 1rem; }
+small { color: var(--muted); font-size: 0.85rem; }
+.badge { margin-left: 0.6rem; padding: 0.05rem 0.4rem; border: 1px solid var(--rule); border-radius: 3px; }
+
+.series { border-top: 1px solid var(--rule); margin-top: 3.5rem; }
+.series h2 { margin-top: 1.75rem; }
+.series h2 a { color: inherit; }
+.series > p { color: var(--muted); }
+.posts { list-style: none; padding: 0; }
+.posts li { margin-block: 1.5rem; }
+.posts li > a { font-size: 1.15rem; font-weight: 600; }
+.posts p { margin: 0.2rem 0; }
+
+.chapters h3 { font-size: 1rem; margin: 1.5rem 0 0.25rem; }
+.chapters ol { margin: 0; padding-left: 2.25rem; }
+.chapters ol > li { padding-block: 0.2rem; }
+.chapters ol > li::marker { color: var(--muted); font-variant-numeric: tabular-nums; }
+.chapters ul { margin: 0.1rem 0 0.9rem; padding-left: 1.1rem; font-size: 0.95rem; }
+.chapters .planned, .chapters ul { color: var(--muted); }
+
+.kicker { font-size: 0.9rem; margin: 0 0 0.75rem; color: var(--muted); }
+.toc { margin-block: 2rem; padding-block: 1rem; border-block: 1px solid var(--rule); font-size: 0.9rem; line-height: 1.5; }
+.toc ul { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+.toc li { margin-block: 0.35rem; }
+.toc .d3 { padding-left: 1rem; }
+.toc a { color: var(--ink); text-decoration: none; }
+.toc a:hover { text-decoration: underline; }
+@media (min-width: 76rem) {
+  /* The rail hangs in the right margin; its grid column has no width in the text flow. */
+  article { position: relative; }
+  .toc {
+    position: sticky; top: 2rem; float: right; width: 13rem; margin: 0 -16rem 0 0;
+    max-height: calc(100vh - 4rem); overflow-y: auto; border: 0; padding: 0;
+  }
+}
+.near { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; margin-top: 4rem; font-size: 0.95rem; }
+
+.prose img { display: block; max-width: 100%; height: auto; margin: 2rem auto 0; }
+/* An italic line right after an image is its caption. */
+.prose p:has(> img:only-child) + p:has(> em:only-child) {
+  margin-top: 0.6rem; text-align: center; color: var(--muted); font-size: 0.92rem;
+}
+.prose code { font-family: var(--mono); font-size: 0.86em; }
+.prose :not(pre) > code { background: var(--panel); padding: 0.1em 0.3em; border-radius: 3px; }
+.prose pre { padding: 1rem 1.1rem; overflow-x: auto; border: 1px solid var(--rule); border-radius: 4px; font-size: 0.95rem; line-height: 1.55; }
+.prose table { display: block; overflow-x: auto; border-collapse: collapse; font-size: 0.95rem; }
+.prose th, .prose td { padding: 0.45rem 0.9rem 0.45rem 0; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+.prose blockquote { margin-inline: 0; padding-left: 1.1rem; border-left: 1px solid var(--muted); color: var(--muted); }
+.prose .katex-display { overflow-x: auto; overflow-y: hidden; padding-block: 0.25rem; }
+.prose :is(h2, h3) { scroll-margin-top: 1.5rem; }
+/* Hangul has no true italic; the browser would only slant it. */
+.prose em:lang(ko) { font-style: normal; }

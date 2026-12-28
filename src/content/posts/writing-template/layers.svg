@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 250" role="img" font-family="system-ui, sans-serif" font-size="15">
+  <style>
+    .b { fill: #f4f5f3; stroke: #7c8587; } .t { fill: #1b1f21; } .m { fill: #5b6467; font-size: 13px; }
+    .l { stroke: #0a6a55; stroke-width: 1.5; fill: none; } .h { fill: #0a6a55; }
+    @media (prefers-color-scheme: dark) {
+      .b { fill: #1c2022; stroke: #7c8587; } .t { fill: #dfe3e2; } .m { fill: #97a1a2; }
+      .l { stroke: #6cc7ad; } .h { fill: #6cc7ad; }
+    }
+  </style>
+  <g class="b"><rect x="10" y="10" width="620" height="46"/><rect x="10" y="74" width="620" height="46"/><rect x="10" y="138" width="620" height="46"/><rect x="10" y="202" width="620" height="38"/></g>
+  <g class="t"><text x="28" y="39">Wasm module</text><text x="28" y="103">Compiler (Cranelift)</text><text x="28" y="167">Runtime and operating system</text><text x="28" y="226">CPU</text></g>
+  <g class="m" text-anchor="end"><text x="575" y="39">i32.load</text><text x="575" y="103">machine code</text><text x="575" y="167">page tables, signal handlers</text><text x="575" y="226">address translation, page fault</text></g>
+  <path class="l" d="M600 40V88M600 104V152M600 168V212"/>
+  <path class="h" d="M595 86h10l-5 8zM595 150h10l-5 8zM595 211h10l-5 8z"/>
+</svg>

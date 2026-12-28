@@ -1,0 +1,18 @@
+---
+import { formatDate, ui, type Lang, type Post } from '../site';
+interface Props { posts: Post[]; lang: Lang }
+const { posts, lang } = Astro.props;
+---
+<ul class="posts">
+  {posts.map(({ entry, href, lang: postLang }) => (
+    <li>
+      <a href={href} lang={postLang}>{entry.data.title}</a>
+      <p lang={postLang}>{entry.data.description}</p>
+      <small>
+        <time datetime={entry.data.date.toISOString().slice(0, 10)}>{formatDate(entry.data.date, lang)}</time>
+        {postLang !== lang && <span class="badge">{ui[lang].only}</span>}
+        {entry.data.draft && <span class="badge">{ui[lang].draft}</span>}
+      </small>
+    </li>
+  ))}
+</ul>
