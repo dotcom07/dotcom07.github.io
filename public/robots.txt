@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://dotcom07.github.io/sitemap-index.xml
+Sitemap: https://dotcom07.github.io/learn-wasmtime/sitemap-index.xml

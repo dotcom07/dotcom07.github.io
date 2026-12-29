@@ -6,7 +6,7 @@ category: computer-systems
 draft: true
 ---
 
-Copy this folder, rename it, and edit the block at the top. The folder name becomes the address of the post. To place a post in a series, add `series: wasmtime-internals` and `part: 1`.
+Copy this folder, rename it, and edit the block at the top. The folder name becomes the address of the post. To place a post in a series, add `series: vla` and `part: 1`.
 
 ## Figures
 

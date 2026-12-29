@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Chapters from '../../components/Chapters.astro';
 import PostList from '../../components/PostList.astro';
-import { series, seriesIds } from '../../series';
+import { learnWasmtime, series, seriesIds } from '../../series';
 import { href, langPaths, listPosts, ui } from '../../site';
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props;
@@ -18,6 +18,10 @@ const posts = await listPosts(lang);
       <PostList posts={posts.slice(0, 5)} lang={lang} />
     </section>
   )}
+  <section class="series">
+    <h2><a href={learnWasmtime.href[lang]}>{learnWasmtime.title[lang]}</a></h2>
+    <p>{learnWasmtime.description[lang]}</p>
+  </section>
   {seriesIds.map((id) => (
     <section class="series">
       <h2><a href={href(lang, `/series/${id}/`)}>{series[id].title[lang]}</a></h2>

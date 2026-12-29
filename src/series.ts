@@ -15,32 +15,17 @@ const ch = (en: string, ko: string, ...topics: [string, string][]): Chapter => (
   topics: topics.map(([e, k]) => t(e, k)),
 });
 
+/** A series that has its own site. */
+export const learnWasmtime = {
+  href: t('https://dotcom07.github.io/learn-wasmtime/', 'https://dotcom07.github.io/learn-wasmtime/ko/'),
+  title: t('Learn Wasmtime Internals: Build a WebAssembly Runtime in Rust', 'Wasmtime 소스 코드 분석: Rust로 WebAssembly 런타임 만들기'),
+  description: t(
+    "In this series, we'll read the Wasmtime source code and build a small WebAssembly runtime, compiler, and virtual machine in Rust.",
+    'Wasmtime의 소스 코드를 읽으면서 작은 WebAssembly 런타임과 컴파일러, 가상 머신을 Rust로 직접 만들어 봅니다.',
+  ),
+};
+
 export const series = {
-  'wasmtime-internals': {
-    title: t('Wasmtime Internals: A Source Code Deep Dive', 'Wasmtime Internals: 소스 코드로 파헤치기'),
-    description: t(
-      'What a runtime, a virtual machine, and a compiler really are, read from the source and followed down to the operating system and the CPU.',
-      '런타임, 가상 머신, 컴파일러의 실체를 소스 코드로 읽고, 운영체제와 CPU까지 따라 내려갑니다.',
-    ),
-    groups: [
-      {
-        chapters: [
-          ch('What Exactly Is a WebAssembly Runtime?', 'WebAssembly 런타임의 실체는 무엇인가?'),
-          ch("Wasmtime's Architecture: From Wasm to Machine Code", 'Wasmtime 아키텍처: Wasm에서 기계어까지'),
-          ch('Engine, Module, Store, and Instance', 'Engine, Module, Store, Instance'),
-          ch('What Happens When You Call a Wasm Function?', 'Wasm 함수를 호출하면 무슨 일이 일어나는가?'),
-          ch('VMContext and the Wasm Calling Convention', 'VMContext와 Wasm 호출 규약'),
-          ch('Linear Memory, Bounds Checking, and Guard Pages', '선형 메모리, 경계 검사, 가드 페이지'),
-          ch('Traps, Stack Unwinding, and Sandbox Isolation', '트랩, 스택 되감기, 샌드박스 격리'),
-          ch('Async Execution, Fibers, and Stack Switching', '비동기 실행, 파이버, 스택 전환'),
-          ch('Instance Allocation and Memory Pooling', '인스턴스 할당과 메모리 풀링'),
-          ch('Inside Pulley: A Register-Based Virtual Machine', 'Pulley 내부: 레지스터 기반 가상 머신'),
-          ch('Inside Cranelift: From Wasm to CLIF', 'Cranelift 내부: Wasm에서 CLIF까지'),
-          ch("Cranelift's Optimization and Code Generation Pipeline", 'Cranelift의 최적화와 코드 생성 파이프라인'),
-        ],
-      },
-    ],
-  },
   vla: {
     title: t('Understanding VLA: From Vision Transformers to Robot Actions', 'VLA 이해하기: Vision Transformer에서 로봇 행동까지'),
     description: t(

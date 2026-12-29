@@ -6,7 +6,7 @@ category: computer-systems
 draft: true
 ---
 
-이 폴더를 복사해 이름을 바꾸고 맨 위 항목을 수정하세요. 폴더 이름이 글 주소가 됩니다. 시리즈에 넣으려면 `series: wasmtime-internals`와 `part: 1`을 추가합니다.
+이 폴더를 복사해 이름을 바꾸고 맨 위 항목을 수정하세요. 폴더 이름이 글 주소가 됩니다. 시리즈에 넣으려면 `series: vla`와 `part: 1`을 추가합니다.
 
 ## 그림
 
