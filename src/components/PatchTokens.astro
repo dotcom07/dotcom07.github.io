@@ -1,0 +1,117 @@
+---
+import type { Lang } from '../site';
+
+const { lang = 'en' } = Astro.props as { lang?: Lang };
+const t = {
+  en: {
+    size: 'Patch size', pick: 'Patch', image: '224 × 224 image cut into patches', strip: 'The same patches in a row, after the CLS token',
+    tokens: 'Tokens', pairs: 'Attention pairs', numbers: 'Numbers per patch',
+  },
+  ko: {
+    size: '패치 크기', pick: '패치', image: '패치로 자른 224 × 224 이미지', strip: 'CLS 토큰 뒤에 한 줄로 이어 놓은 같은 패치들',
+    tokens: '토큰 수', pairs: '어텐션 쌍', numbers: '패치당 숫자 개수',
+  },
+}[lang];
+---
+<figure class="patches">
+  <form>
+    <fieldset>
+      <legend>{t.size}</legend>
+      {[14, 16, 32, 56].map((p) => <label><input type="radio" name="size" value={p} checked={p === 16} />{p}</label>)}
+    </fieldset>
+    <label>{t.pick} <input type="range" name="pick" min="1" max="196" value="60" /> <output name="at">60</output></label>
+  </form>
+  <div class="views">
+    <svg class="image" viewBox="0 0 224 224" role="img" aria-label={t.image}>
+      <symbol id="patch-scene" viewBox="0 0 224 224"><rect width="224" height="224" fill="#a9cfe0"/><circle cx="44" cy="30" r="24" fill="#f2c14e"/><path d="M0 150 70 70l44 52 36-34 74 72v64H0z" fill="#6f8fa3"/><path d="M0 172q60-34 120-6t104-10v68H0z" fill="#5d8f5a"/></symbol>
+      <use href="#patch-scene" width="224" height="224" />
+      <path class="grid" />
+      <rect class="mark" />
+    </svg>
+    <svg class="strip" viewBox="0 0 170 160" role="img" aria-label={t.strip}><g></g><rect class="mark" width="9" height="9" /></svg>
+  </div>
+  <dl>
+    <div><dt>{t.tokens}</dt><dd data-tokens>196 + 1 = 197</dd></div>
+    <div><dt>{t.pairs}</dt><dd data-pairs>197² = 38,809</dd></div>
+    <div><dt>{t.numbers}</dt><dd data-numbers>16 × 16 × 3 = 768</dd></div>
+  </dl>
+  <figcaption><slot /></figcaption>
+</figure>
+
+<script>
+  const IMAGE = 224;
+  const COLUMNS = 17; // 17 × 16 slots hold the largest case, 257 tokens.
+  const slot = (token: number) => [(token % COLUMNS) * 10, Math.floor(token / COLUMNS) * 10];
+
+  for (const figure of document.querySelectorAll<HTMLElement>('.patches')) {
+    const $ = <T extends Element>(selector: string) => figure.querySelector<T>(selector)!;
+    const image = $<SVGSVGElement>('.image');
+    const pick = $<HTMLInputElement>('[name=pick]');
+    const size = () => Number($<HTMLInputElement>('[name=size]:checked').value);
+    const attrs = (el: Element, values: Record<string, number>) =>
+      Object.entries(values).forEach(([name, value]) => el.setAttribute(name, String(value)));
+
+    const mark = () => {
+      const p = size();
+      const patch = Number(pick.value) - 1;
+      const perRow = IMAGE / p;
+      const [x, y] = slot(patch + 1);
+      attrs($('.image .mark'), { x: (patch % perRow) * p, y: Math.floor(patch / perRow) * p, width: p, height: p });
+      attrs($('.strip .mark'), { x, y });
+      $('output').textContent = pick.value;
+    };
+
+    const draw = () => {
+      const p = size();
+      const perRow = IMAGE / p;
+      const patches = perRow ** 2;
+      const tokens = patches + 1;
+      const lines = Array.from({ length: perRow - 1 }, (_, i) => `M${(i + 1) * p} 0v${IMAGE}M0 ${(i + 1) * p}h${IMAGE}`);
+      $('.grid').setAttribute('d', lines.join(''));
+      $('.strip g').innerHTML = '<rect class="cls" width="9" height="9" />' + Array.from({ length: patches }, (_, i) => {
+        const [x, y] = slot(i + 1);
+        return `<svg x="${x}" y="${y}" width="9" height="9" viewBox="${(i % perRow) * p} ${Math.floor(i / perRow) * p} ${p} ${p}"><use href="#patch-scene" width="${IMAGE}" height="${IMAGE}" /></svg>`;
+      }).join('');
+      $('[data-tokens]').textContent = `${patches} + 1 = ${tokens}`;
+      $('[data-pairs]').textContent = `${tokens}² = ${(tokens ** 2).toLocaleString('en-US')}`;
+      $('[data-numbers]').textContent = `${p} × ${p} × 3 = ${(p * p * 3).toLocaleString('en-US')}`;
+      pick.max = String(patches); // The browser clamps the current value to the new maximum.
+      mark();
+    };
+
+    const point = (event: PointerEvent) => {
+      const box = image.getBoundingClientRect();
+      const p = size();
+      const cell = (offset: number, length: number) =>
+        Math.min(IMAGE / p - 1, Math.max(0, Math.floor((offset / length) * (IMAGE / p))));
+      pick.value = String(cell(event.clientY - box.top, box.height) * (IMAGE / p) + cell(event.clientX - box.left, box.width) + 1);
+      mark();
+    };
+
+    figure.querySelectorAll('[name=size]').forEach((radio) => radio.addEventListener('change', draw));
+    pick.addEventListener('input', mark);
+    image.addEventListener('pointermove', point);
+    image.addEventListener('pointerdown', point);
+    draw();
+  }
+</script>
+
+<style is:global>
+  .patches { margin: 2rem 0; font-family: var(--ui); font-size: 0.92rem; }
+  .patches form { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1.5rem; margin-bottom: 1rem; }
+  .patches fieldset { display: flex; flex-wrap: wrap; gap: 0.9rem; margin: 0; padding: 0; border: 0; }
+  .patches legend { float: left; margin-right: 0.9rem; padding: 0; }
+  .patches label { display: inline-flex; align-items: center; gap: 0.35rem; }
+  .patches input { accent-color: var(--accent); margin: 0; }
+  .patches output { min-width: 3ch; font-variant-numeric: tabular-nums; }
+  .patches .views { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; align-items: start; }
+  .patches svg { display: block; width: 100%; height: auto; }
+  .patches .strip { overflow: visible; }
+  .patches .grid { stroke: #fff; stroke-opacity: 0.7; fill: none; }
+  .patches .cls { fill: var(--accent); }
+  .patches .mark { fill: none; stroke: #c2371f; stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+  .patches dl { display: flex; flex-wrap: wrap; gap: 0.75rem 2.5rem; margin: 1rem 0 0; }
+  .patches dt { color: var(--muted); font-size: 0.85rem; }
+  .patches dd { margin: 0; font-variant-numeric: tabular-nums; }
+  .patches figcaption { margin-top: 1rem; text-align: center; color: var(--muted); }
+</style>

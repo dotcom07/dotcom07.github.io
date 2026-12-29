@@ -1,11 +1,12 @@
 import { defineConfig } from 'astro/config';
+import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 
 export default defineConfig({
   site: 'https://dotcom07.github.io',
-  integrations: [sitemap()],
+  integrations: [mdx(), sitemap()],
   image: { layout: 'constrained', responsiveStyles: true },
   markdown: {
     remarkPlugins: [remarkMath],

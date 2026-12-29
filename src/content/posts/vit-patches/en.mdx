@@ -1,0 +1,35 @@
+---
+title: 'Vision Transformer: an image as a sequence'
+description: How ViT turns a picture into tokens, and what the patch size costs.
+date: 2026-12-29
+category: ai
+draft: true
+---
+
+import PatchTokens from '../../../components/PatchTokens.astro';
+
+A Transformer reads a sequence of vectors, and an image is a grid of pixels. ViT connects the two with one step: cut the image into square patches and treat each patch as a token.
+
+## From patches to tokens
+
+For an image of $H \times W$ pixels and patches of $P \times P$, the number of patches is
+
+$$
+N = \frac{HW}{P^2}
+$$
+
+One extra token, `[CLS]`, goes in front, so the encoder sees $N + 1$ tokens. Self-attention compares every token with every token, which makes $(N + 1)^2$ pairs.
+
+<PatchTokens lang="en">Left: the image, cut into patches. Right: the same patches as a sequence, with `[CLS]` in green.</PatchTokens>
+
+Halving the patch size from 32 to 16 raises the token count from 50 to 197, about four times. The pairs go from 2,500 to 38,809, about sixteen times.
+
+## The whole model
+
+These are the shapes in ViT-B/16 at a resolution of 224.
+
+![ViT-B/16 from top to bottom: image, 196 patches, linear projection, 197 tokens with position embeddings, 12 encoder blocks, and a linear head on the CLS token](./architecture.svg)
+
+*The sequence keeps its shape, 197 × 768, through all 12 blocks.*
+
+The number 768 appears twice for different reasons. A patch holds $16 \times 16 \times 3 = 768$ values, and the model width of ViT-B is also 768. With 32-pixel patches the projection becomes $3072 \to 768$.

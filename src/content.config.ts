@@ -3,9 +3,9 @@ import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { chapters, seriesIds } from './series';
 
-// One folder per post: posts/<slug>/{en,ko}.md, with images shared by both.
+// One folder per post: posts/<slug>/{en,ko}.md, or .mdx to use components. Images are shared by both.
 const posts = defineCollection({
-  loader: glob({ pattern: '*/{en,ko}.md', base: './src/content/posts' }),
+  loader: glob({ pattern: '*/{en,ko}.{md,mdx}', base: './src/content/posts' }),
   schema: z
     .object({
       title: z.string(),

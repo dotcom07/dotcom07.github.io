@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 608" role="img" font-family="system-ui, sans-serif" font-size="15">
+  <style>
+    .t { fill: #1b1f21; } .m { fill: #5b6467; font-size: 13px; } .c { fill: #fff; font-size: 10px; font-weight: 600; }
+    .b { fill: #f4f5f3; stroke: #7c8587; } .o { fill: none; stroke: #7c8587; stroke-dasharray: 4 4; } .p { fill: none; stroke: #0a6a55; }
+    .l { stroke: #0a6a55; stroke-width: 1.5; } .h { fill: #0a6a55; }
+    @media (prefers-color-scheme: dark) {
+      .t { fill: #dfe3e2; } .m { fill: #97a1a2; } .c { fill: #15181a; } .b { fill: #1c2022; }
+      .p, .l { stroke: #6cc7ad; } .h { fill: #6cc7ad; }
+    }
+  </style>
+  <defs><g id="scene"><rect width="224" height="224" fill="#a9cfe0"/><circle cx="44" cy="30" r="24" fill="#f2c14e"/><path d="M0 150 70 70l44 52 36-34 74 72v64H0z" fill="#6f8fa3"/><path d="M0 172q60-34 120-6t104-10v68H0z" fill="#5d8f5a"/></g></defs>
+  <!-- image -->
+  <svg x="64" y="10" width="112" height="112" viewBox="0 0 224 224"><use href="#scene"/><path d="M16 0v224M0 16h224M32 0v224M0 32h224M48 0v224M0 48h224M64 0v224M0 64h224M80 0v224M0 80h224M96 0v224M0 96h224M112 0v224M0 112h224M128 0v224M0 128h224M144 0v224M0 144h224M160 0v224M0 160h224M176 0v224M0 176h224M192 0v224M0 192h224M208 0v224M0 208h224" stroke="#fff" stroke-opacity=".7" stroke-width="1.5"/></svg>
+  <text class="t" x="250" y="62">Image</text><text class="m" x="250" y="80">224 × 224 × 3</text>
+  <path class="l" d="M120 125v15"/><path class="h" d="M115 139h10l-5 8z"/>
+  <!-- patches -->
+  <svg x="52" y="150" width="24" height="24" viewBox="0 0 16 16"><use href="#scene"/></svg><svg x="80" y="150" width="24" height="24" viewBox="16 0 16 16"><use href="#scene"/></svg><svg x="108" y="150" width="24" height="24" viewBox="32 0 16 16"><use href="#scene"/></svg><svg x="136" y="150" width="24" height="24" viewBox="48 0 16 16"><use href="#scene"/></svg><svg x="192" y="150" width="24" height="24" viewBox="208 208 16 16"><use href="#scene"/></svg><text class="m" x="176" y="166" text-anchor="middle">…</text>
+  <text class="t" x="250" y="159">196 patches</text><text class="m" x="250" y="177">16 × 16 × 3 = 768 numbers</text>
+  <path class="l" d="M120 179v15"/><path class="h" d="M115 193h10l-5 8z"/>
+  <!-- projection -->
+  <rect class="b" x="24" y="204" width="192" height="36"/><text class="t" x="120" y="227" text-anchor="middle">Linear projection</text>
+  <text class="t" x="250" y="219">One shared matrix</text><text class="m" x="250" y="237">768 → 768 for every patch</text>
+  <path class="l" d="M120 244v15"/><path class="h" d="M115 258h10l-5 8z"/>
+  <!-- tokens and positions -->
+  <rect class="h" x="24" y="270" width="24" height="24"/><text class="c" x="36" y="286" text-anchor="middle">CLS</text><rect class="b" x="52" y="270" width="24" height="24"/><rect class="b" x="80" y="270" width="24" height="24"/><rect class="b" x="108" y="270" width="24" height="24"/><rect class="b" x="136" y="270" width="24" height="24"/><rect class="b" x="192" y="270" width="24" height="24"/><text class="m" x="176" y="286" text-anchor="middle">…</text>
+  <text class="t" x="250" y="279">197 tokens</text><text class="m" x="250" y="297">[CLS] first, then 196 patches</text>
+  <text class="t" x="120" y="309" text-anchor="middle">+</text>
+  <rect class="p" x="24" y="316" width="24" height="12"/><rect class="p" x="52" y="316" width="24" height="12"/><rect class="p" x="80" y="316" width="24" height="12"/><rect class="p" x="108" y="316" width="24" height="12"/><rect class="p" x="136" y="316" width="24" height="12"/><rect class="p" x="192" y="316" width="24" height="12"/><text class="m" x="176" y="326" text-anchor="middle">…</text>
+  <text class="t" x="250" y="323">Position embedding</text><text class="m" x="250" y="341">one learned vector per token</text>
+  <path class="l" d="M120 332v15"/><path class="h" d="M115 346h10l-5 8z"/>
+  <!-- encoder -->
+  <rect class="o" x="24" y="358" width="192" height="120"/>
+  <rect class="b" x="44" y="372" width="152" height="34"/><text class="t" x="120" y="394" text-anchor="middle">Self-attention</text>
+  <path class="l" d="M120 408v15"/><path class="h" d="M115 422h10l-5 8z"/>
+  <rect class="b" x="44" y="432" width="152" height="34"/><text class="t" x="120" y="454" text-anchor="middle">MLP</text>
+  <text class="t" x="250" y="400">Encoder block × 12</text><text class="m" x="250" y="418">197 × 768 in and out</text><text class="m" x="250" y="436">LayerNorm before each step,</text><text class="m" x="250" y="454">residual around it</text>
+  <path class="l" d="M120 482v15"/><path class="h" d="M115 496h10l-5 8z"/>
+  <!-- readout -->
+  <rect class="h" x="24" y="508" width="24" height="24"/><text class="c" x="36" y="524" text-anchor="middle">CLS</text><g opacity=".4"><rect class="b" x="52" y="508" width="24" height="24"/><rect class="b" x="80" y="508" width="24" height="24"/><rect class="b" x="108" y="508" width="24" height="24"/><rect class="b" x="136" y="508" width="24" height="24"/><rect class="b" x="192" y="508" width="24" height="24"/><text class="m" x="176" y="524" text-anchor="middle">…</text></g>
+  <text class="t" x="250" y="517">Keep only [CLS]</text><text class="m" x="250" y="535">768 numbers, after LayerNorm</text>
+  <path class="l" d="M36 536v15"/><path class="h" d="M31 550h10l-5 8z"/>
+  <rect class="b" x="24" y="562" width="192" height="36"/><text class="t" x="120" y="585" text-anchor="middle">Linear head</text>
+  <text class="t" x="250" y="577">Class scores</text><text class="m" x="250" y="595">1000 for ImageNet-1k</text>
+</svg>
