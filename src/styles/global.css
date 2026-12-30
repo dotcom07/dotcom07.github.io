@@ -60,10 +60,19 @@ h3 { font-size: 1.15rem; margin: 2rem 0 0.5rem; }
 small { color: var(--muted); font-size: 0.85rem; }
 .badge { margin-left: 0.6rem; padding: 0.05rem 0.4rem; border: 1px solid var(--rule); border-radius: 3px; }
 
-.series { border-top: 1px solid var(--rule); margin-top: 3.5rem; }
-.series h2 { margin-top: 1.75rem; }
-.series h2 a { color: inherit; }
-.series > p { color: var(--muted); }
+/* Profile: name, role, links, then rows separated by rules. */
+.role { font-size: 1.2rem; margin: 0 0 0.75rem; }
+h1:has(+ .role) { margin-bottom: 0.35rem; }
+.links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; font-family: var(--ui); font-size: 0.95rem; }
+.rows { list-style: none; margin: 0; padding: 0; }
+.rows > li { padding-block: 1rem; border-top: 1px solid var(--rule); }
+.rows p { margin: 0.2rem 0 0; color: var(--muted); font-size: 0.97em; }
+h3:has(+ .rows) a { color: inherit; }
+.rows .result { color: var(--ink); font-weight: 600; }
+.row { display: flex; justify-content: space-between; align-items: baseline; gap: 1.25rem; }
+.row > :is(a, strong) { font-weight: 600; }
+.row small { flex: none; font-variant-numeric: tabular-nums; }
+summary { cursor: pointer; width: fit-content; padding-block: 0.5rem; color: var(--accent); font: 0.95rem var(--ui); }
 .posts { list-style: none; padding: 0; }
 .posts li { margin-block: 1.5rem; }
 .posts li > a { font-size: 1.15rem; font-weight: 600; }

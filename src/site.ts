@@ -6,19 +6,25 @@ export const langs: Lang[] = ['en', 'ko'];
 
 export const ui = {
   en: {
-    tagline: 'Compiler engineer working on WebAssembly runtimes and ML compilers.',
-    intro: 'I read systems at the level of their source code: how a runtime, a virtual machine, and a compiler fit together, and how they meet the operating system and the hardware.',
-    home: 'Home', writing: 'Writing', about: 'About', recent: 'Recent posts', series: 'Series',
+    tagline: 'Sungje Park, NPU Compiler Engineer at Mobilint. Notes on WebAssembly runtimes and ML compilers.',
+    name: 'Sungje Park', role: 'NPU Compiler Engineer',
+    intro: 'Compiler backends, WebAssembly runtimes, virtual machines. Contributor to Wasmtime, Cranelift, and Apache TVM.',
+    home: 'Home', writing: 'Writing', about: 'CV', recent: 'Recent posts', series: 'Series',
     empty: 'The first chapter is being written.', contents: 'Contents', part: 'Part', draft: 'Draft',
     feed: 'RSS', only: 'Korean only', skip: 'Skip to content',
+    ongoing: 'Ongoing', planned: 'Planned', openSource: 'Open source', merged: 'Merged', inReview: 'In review',
+    more: (n: number) => `Show ${n} more`,
     categories: { 'computer-systems': 'Computer Systems', 'ai-systems': 'AI Systems', ai: 'Artificial Intelligence' },
   },
   ko: {
-    tagline: 'WebAssembly 런타임과 ML 컴파일러를 다루는 컴파일러 엔지니어입니다.',
-    intro: '시스템을 소스 코드 수준에서 읽습니다. 런타임, 가상 머신, 컴파일러가 어떻게 맞물리고, 운영체제와 하드웨어를 어떻게 만나는지 기록합니다.',
-    home: '홈', writing: '글', about: '소개', recent: '최근 글', series: '시리즈',
+    tagline: '박성제, NPU Compiler Engineer at Mobilint. WebAssembly runtime과 ML compiler에 대해 씁니다.',
+    name: '박성제', role: 'NPU Compiler Engineer',
+    intro: 'Compiler backends, WebAssembly runtimes, virtual machines. Contributor to Wasmtime, Cranelift, and Apache TVM.',
+    home: '홈', writing: '글', about: 'CV', recent: '최근 글', series: '시리즈',
     empty: '첫 글을 쓰고 있습니다.', contents: '목차', part: 'Part', draft: '초안',
     feed: 'RSS', only: '영어 글', skip: '본문으로 건너뛰기',
+    ongoing: '연재 중', planned: '준비 중', openSource: 'Open source', merged: 'Merged', inReview: 'In review',
+    more: (n: number) => `${n}개 더 보기`,
     categories: { 'computer-systems': 'Computer Systems', 'ai-systems': 'AI Systems', ai: 'Artificial Intelligence' },
   },
 };

@@ -1,22 +1,28 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { langPaths, ui } from '../../site';
+import Entries from '../../components/Entries.astro';
+import { cv, links } from '../../profile';
+import { href, langPaths, ui } from '../../site';
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props;
+const t = ui[lang];
 ---
-<Base lang={lang} title={ui[lang].about} path="/about/">
-  <h1>{ui[lang].about}</h1>
-  <div class="prose">
-    {lang === 'en' ? (
-      <>
-        <p>I'm Sungje Park, an NPU compiler engineer.</p>
-        <p>I write here about WebAssembly runtimes, compilers, and the systems that run machine learning models. Code is on <a href="https://github.com/dotcom07">GitHub</a>.</p>
-      </>
-    ) : (
-      <>
-        <p>NPU 컴파일러 엔지니어 박성제입니다.</p>
-        <p>WebAssembly 런타임, 컴파일러, 그리고 머신러닝 모델을 실행하는 시스템에 대해 씁니다. 코드는 <a href="https://github.com/dotcom07">GitHub</a>에 있습니다.</p>
-      </>
-    )}
-  </div>
+<Base lang={lang} title={t.about} path="/about/">
+  <h1>{t.name}</h1>
+  <p class="links">
+    {links.map((l) => <a href={l.href}>{l.name}</a>)}
+    <a href={href(lang, '/#open-source')}>{t.openSource}</a>
+  </p>
+  {cv.map((s) => (
+    <section>
+      <h2>{s.title[lang]}</h2>
+      <Entries entries={s.entries} lang={lang} />
+      {s.more && (
+        <details>
+          <summary>{t.more(s.more.length)}</summary>
+          <Entries entries={s.more} lang={lang} />
+        </details>
+      )}
+    </section>
+  ))}
 </Base>

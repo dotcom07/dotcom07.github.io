@@ -21,7 +21,7 @@ export const learnWasmtime = {
   title: t('Learn Wasmtime Internals: Build a WebAssembly Runtime in Rust', 'Wasmtime 소스 코드 분석: Rust로 WebAssembly 런타임 만들기'),
   description: t(
     "In this series, we'll read the Wasmtime source code and build a small WebAssembly runtime, compiler, and virtual machine in Rust.",
-    'Wasmtime의 소스 코드를 읽으면서 작은 WebAssembly 런타임과 컴파일러, 가상 머신을 Rust로 직접 만들어 봅니다.',
+    'Wasmtime source code를 읽으면서 작은 WebAssembly runtime, compiler, virtual machine을 Rust로 직접 만들어 봅니다.',
   ),
 };
 
@@ -30,7 +30,7 @@ export const series = {
     title: t('Understanding VLA: From Vision Transformers to Robot Actions', 'VLA 이해하기: Vision Transformer에서 로봇 행동까지'),
     description: t(
       'Vision-language-action models built up from their foundations, ending with what they cost to run on real hardware.',
-      '비전-언어-행동 모델을 기초부터 쌓아 올리고, 실제 하드웨어에서 실행하는 비용까지 살펴봅니다.',
+      'Vision-language-action model을 기초부터 쌓아 올리고, 실제 hardware에서 실행하는 비용까지 살펴봅니다.',
     ),
     groups: [
       {

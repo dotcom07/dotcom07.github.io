@@ -1,0 +1,17 @@
+---
+import type { cv } from '../profile';
+import type { Lang } from '../site';
+interface Props { entries: (typeof cv)[number]['entries']; lang: Lang }
+const { entries, lang } = Astro.props;
+---
+<ul class="rows">
+  {entries.map((e) => (
+    <li>
+      <div class="row">
+        {e.href ? <a href={e.href}>{e.name[lang]}</a> : <strong>{e.name[lang]}</strong>}
+        {e.when && <small>{e.when[lang]}</small>}
+      </div>
+      {e.notes.map((n) => <p>{n[lang]}</p>)}
+    </li>
+  ))}
+</ul>

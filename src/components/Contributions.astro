@@ -1,0 +1,18 @@
+---
+import type { contributions } from '../profile';
+import { ui, type Lang } from '../site';
+interface Props { repo: string; items: (typeof contributions)[number]['items']; lang: Lang }
+const { repo, items, lang } = Astro.props;
+const t = ui[lang];
+---
+<ul class="rows">
+  {items.map((c) => (
+    <li>
+      <div class="row">
+        <span>{c.text[lang]}</span>
+        <small>{c.open ? t.inReview : t.merged} <a href={`https://github.com/${repo}/pull/${c.pr}`}>#{c.pr}</a></small>
+      </div>
+      {c.result && <p class="result">{c.result[lang]}</p>}
+    </li>
+  ))}
+</ul>

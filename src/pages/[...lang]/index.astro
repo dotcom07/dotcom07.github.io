@@ -1,32 +1,68 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Chapters from '../../components/Chapters.astro';
+import Contributions from '../../components/Contributions.astro';
 import PostList from '../../components/PostList.astro';
+import { company, contributions, links } from '../../profile';
 import { learnWasmtime, series, seriesIds } from '../../series';
 import { href, langPaths, listPosts, ui } from '../../site';
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props;
 const t = ui[lang];
 const posts = await listPosts(lang);
+const groups = contributions.map((g) => ({
+  ...g,
+  shown: g.items.filter((c) => c.result),
+  folded: g.items.filter((c) => !c.result),
+}));
 ---
 <Base lang={lang} path="/">
-  <h1>{t.tagline}</h1>
+  <h1>{t.name}</h1>
+  <p class="role">{t.role} at <a href={company.href}>{company.name}</a></p>
   <p class="lead">{t.intro}</p>
+  <p class="links">
+    {links.map((l) => <a href={l.href}>{l.name}</a>)}
+    <a href={href(lang, '/about/')}>{t.about}</a>
+  </p>
   {posts.length > 0 && (
     <section>
       <h2>{t.recent}</h2>
       <PostList posts={posts.slice(0, 5)} lang={lang} />
     </section>
   )}
-  <section class="series">
-    <h2><a href={learnWasmtime.href[lang]}>{learnWasmtime.title[lang]}</a></h2>
-    <p>{learnWasmtime.description[lang]}</p>
+  <section>
+    <h2>{t.series}</h2>
+    <ul class="rows">
+      <li>
+        <div class="row"><a href={learnWasmtime.href[lang]}>{learnWasmtime.title[lang]}</a><small>{t.ongoing}</small></div>
+        <p>{learnWasmtime.description[lang]}</p>
+      </li>
+      {seriesIds.map((id) => (
+        <li>
+          <div class="row">
+            <a href={href(lang, `/series/${id}/`)}>{series[id].title[lang]}</a>
+            <small>{posts.some((p) => p.entry.data.series === id) ? t.ongoing : t.planned}</small>
+          </div>
+          <p>{series[id].description[lang]}</p>
+          <details>
+            <summary>{t.contents}</summary>
+            <Chapters id={id} posts={posts} lang={lang} />
+          </details>
+        </li>
+      ))}
+    </ul>
   </section>
-  {seriesIds.map((id) => (
-    <section class="series">
-      <h2><a href={href(lang, `/series/${id}/`)}>{series[id].title[lang]}</a></h2>
-      <p>{series[id].description[lang]}</p>
-      <Chapters id={id} posts={posts} lang={lang} />
-    </section>
-  ))}
+  <section>
+    <h2 id="open-source">{t.openSource}</h2>
+    {groups.map((g) => (
+      <>
+        <h3><a href={`https://github.com/${g.repo}`}>{g.project}</a></h3>
+        <Contributions repo={g.repo} items={g.shown} lang={lang} />
+        <details>
+          <summary>{t.more(g.folded.length)}</summary>
+          <Contributions repo={g.repo} items={g.folded} lang={lang} />
+        </details>
+      </>
+    ))}
+  </section>
 </Base>
