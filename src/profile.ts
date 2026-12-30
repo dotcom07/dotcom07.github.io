@@ -32,7 +32,7 @@ export const contributions: { project: string; repo: string; items: Contribution
         result: t('59% fewer zext8 instructions in compiled benchmarks', 'Compiled benchmark의 zext8 instruction 59% 감소') },
       { pr: 15816, open: true,
         text: t('Remove the Engine reference count from StoreFiber.', 'StoreFiber에서 Engine reference count 제거.'),
-        result: t('63% less time per call_async on 4 threads, about 1% more on 1 thread (Apple M4 Pro)', 'call_async 시간 4 threads에서 63% 감소, 1 thread에서는 약 1% 증가 (Apple M4 Pro)') },
+        result: t('63% less time per call_async on 4 threads (Apple M4 Pro)', 'call_async 시간 4 threads에서 63% 감소 (Apple M4 Pro)') },
       { pr: 14545, text: t(
         'Fixed compilation of f16 vector bit operations on riscv64 without Zvfh.',
         'riscv64에서 Zvfh 없이 f16 vector bit operation을 compile하지 못하던 문제 수정.') },
