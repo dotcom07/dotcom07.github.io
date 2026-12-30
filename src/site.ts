@@ -1,5 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
-import type { SeriesId } from './series';
+import { seriesIds, type SeriesId } from './series';
 
 export type Lang = 'en' | 'ko';
 export const langs: Lang[] = ['en', 'ko'];
@@ -10,9 +10,9 @@ export const ui = {
     name: 'Sungje Park', role: 'NPU Compiler Engineer',
     intro: 'Compiler backends, AI compilers, WebAssembly runtimes, virtual machines. Contributor to Wasmtime, Cranelift, and Apache TVM.',
     home: 'Home', writing: 'Writing', about: 'CV', recent: 'Recent posts', series: 'Series',
-    empty: 'The first chapter is being written.', contents: 'Contents', part: 'Part', draft: 'Draft',
+    contents: 'Contents', part: 'Part', draft: 'Draft',
     feed: 'RSS', only: 'Korean only', skip: 'Skip to content',
-    ongoing: 'Ongoing', planned: 'Planned', openSource: 'Open source', merged: 'Merged', inReview: 'In review',
+    ongoing: 'Ongoing', openSource: 'Open source', merged: 'Merged', inReview: 'In review',
     more: (n: number) => `Show ${n} more`,
     categories: { 'computer-systems': 'Computer Systems', 'ai-systems': 'AI Systems', ai: 'Artificial Intelligence' },
   },
@@ -21,9 +21,9 @@ export const ui = {
     name: '박성제', role: 'NPU Compiler Engineer',
     intro: 'Compiler backends, AI compilers, WebAssembly runtimes, virtual machines. Contributor to Wasmtime, Cranelift, and Apache TVM.',
     home: '홈', writing: '글', about: 'CV', recent: '최근 글', series: '시리즈',
-    empty: '첫 글을 쓰고 있습니다.', contents: '목차', part: 'Part', draft: '초안',
+    contents: '목차', part: 'Part', draft: '초안',
     feed: 'RSS', only: '영어 글', skip: '본문으로 건너뛰기',
-    ongoing: '연재 중', planned: '준비 중', openSource: 'Open source', merged: 'Merged', inReview: 'In review',
+    ongoing: '연재 중', openSource: 'Open source', merged: 'Merged', inReview: 'In review',
     more: (n: number) => `${n}개 더 보기`,
     categories: { 'computer-systems': 'Computer Systems', 'ai-systems': 'AI Systems', ai: 'Artificial Intelligence' },
   },
@@ -58,6 +58,10 @@ export async function listPosts(lang: Lang): Promise<Post[]> {
   const all = await allPosts();
   return all.filter((p) => p.lang === lang || !all.some((o) => o.slug === p.slug && o.lang === lang));
 }
+
+/** A series is public once its first chapter is published. `npm run dev` shows all of them. */
+export const listSeries = (posts: Post[]) =>
+  seriesIds.filter((id) => import.meta.env.DEV || posts.some((p) => p.entry.data.series === id));
 
 export const findChapter = (posts: Post[], id: SeriesId, part: number) =>
   posts.find((p) => p.entry.data.series === id && p.entry.data.part === part);

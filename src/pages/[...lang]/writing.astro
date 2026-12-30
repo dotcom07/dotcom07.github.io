@@ -1,9 +1,12 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PostList from '../../components/PostList.astro';
-import { learnWasmtime, series, seriesIds } from '../../series';
-import { href, langPaths, listPosts, ui } from '../../site';
-export const getStaticPaths = langPaths;
+import { learnWasmtime, series } from '../../series';
+import { allPosts, href, langPaths, listPosts, listSeries, ui } from '../../site';
+export const getStaticPaths = async () => {
+  const posts = await allPosts();
+  return posts.length > 0 ? langPaths() : [];
+};
 const { lang } = Astro.props;
 const t = ui[lang];
 const posts = await listPosts(lang);
@@ -13,7 +16,6 @@ const categories = Object.entries(t.categories)
 ---
 <Base lang={lang} title={t.writing} path="/writing/">
   <h1>{t.writing}</h1>
-  {posts.length === 0 && <p>{t.empty}</p>}
   {categories.map((c) => (
     <section>
       <h2>{c.name}</h2>
@@ -27,7 +29,7 @@ const categories = Object.entries(t.categories)
         <a href={learnWasmtime.href[lang]}>{learnWasmtime.title[lang]}</a>
         <p>{learnWasmtime.description[lang]}</p>
       </li>
-      {seriesIds.map((id) => (
+      {listSeries(posts).map((id) => (
         <li>
           <a href={href(lang, `/series/${id}/`)}>{series[id].title[lang]}</a>
           <p>{series[id].description[lang]}</p>

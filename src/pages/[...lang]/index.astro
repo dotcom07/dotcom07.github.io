@@ -3,8 +3,8 @@ import Base from '../../layouts/Base.astro';
 import Contributions from '../../components/Contributions.astro';
 import PostList from '../../components/PostList.astro';
 import { company, contributions, links } from '../../profile';
-import { learnWasmtime, series, seriesIds } from '../../series';
-import { href, langPaths, listPosts, ui } from '../../site';
+import { learnWasmtime, series } from '../../series';
+import { href, langPaths, listPosts, listSeries, ui } from '../../site';
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props;
 const t = ui[lang];
@@ -36,11 +36,11 @@ const groups = contributions.map((g) => ({
         <div class="row"><a href={learnWasmtime.href[lang]}>{learnWasmtime.title[lang]}</a><small>{t.ongoing}</small></div>
         <p>{learnWasmtime.description[lang]}</p>
       </li>
-      {seriesIds.map((id) => (
+      {listSeries(posts).map((id) => (
         <li>
           <div class="row">
             <a href={href(lang, `/series/${id}/`)}>{series[id].title[lang]}</a>
-            <small>{posts.some((p) => p.entry.data.series === id) ? t.ongoing : t.planned}</small>
+            <small>{t.ongoing}</small>
           </div>
           <p>{series[id].description[lang]}</p>
         </li>
