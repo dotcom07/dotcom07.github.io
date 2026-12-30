@@ -98,7 +98,7 @@ export const cv: { title: Text; entries: Entry[]; more?: Entry[] }[] = [
       { name: t('Yonsei University', '연세대학교'), when: t('Mar 2021 – Feb 2027 (expected)', '2021.03 – 2027.02 (졸업 예정)'), notes: [
         t('Business Administration (AI Business), double major in Computer Science', '경영학과(AI 경영 심화전공), 컴퓨터과학과 복수전공'),
         t('Overall GPA 4.26 / 4.30, CS GPA 4.28 / 4.30', '전체 GPA 4.26 / 4.30, CS GPA 4.28 / 4.30'),
-        t('Academic honors in six semesters; Dunamu blockchain scholarship (2025)', '성적우수상 6회(최우등상 5회, 우수상 1회), 두나무 블록체인 장학금(2025)'),
+        t('Academic honors in seven semesters; Dunamu blockchain scholarship (2025)', '성적우수상 7회, 두나무 블록체인 장학금(2025)'),
       ] },
     ],
   },
