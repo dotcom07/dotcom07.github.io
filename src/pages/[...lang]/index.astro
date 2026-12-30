@@ -1,6 +1,5 @@
 ---
 import Base from '../../layouts/Base.astro';
-import Chapters from '../../components/Chapters.astro';
 import Contributions from '../../components/Contributions.astro';
 import PostList from '../../components/PostList.astro';
 import { company, contributions, links } from '../../profile';
@@ -44,10 +43,6 @@ const groups = contributions.map((g) => ({
             <small>{posts.some((p) => p.entry.data.series === id) ? t.ongoing : t.planned}</small>
           </div>
           <p>{series[id].description[lang]}</p>
-          <details>
-            <summary>{t.contents}</summary>
-            <Chapters id={id} posts={posts} lang={lang} />
-          </details>
         </li>
       ))}
     </ul>
