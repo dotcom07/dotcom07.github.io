@@ -87,8 +87,8 @@ export const cv: { title: Text; entries: Entry[]; more?: Entry[] }[] = [
       ] },
     ],
     more: [
-      { name: t('Blockchain at Yonsei'), when: t('Jan 2026 – Jun 2026', '2026.01 – 2026.06'), notes: [t('Software Engineer')] },
-      { name: t('Blockchain at Yonsei'), when: t('Mar 2024 – Mar 2025', '2024.03 – 2025.03'), notes: [t('Project Manager')] },
+      { name: t('Blockchain at Yonsei'), href: 'https://www.linkedin.com/company/blockchain-at-yonsei/', when: t('Jan 2026 – Jun 2026', '2026.01 – 2026.06'), notes: [t('Software Engineer')] },
+      { name: t('Blockchain at Yonsei'), href: 'https://www.linkedin.com/company/blockchain-at-yonsei/', when: t('Mar 2024 – Mar 2025', '2024.03 – 2025.03'), notes: [t('Project Manager')] },
       { name: t('KATUSA, Eighth U.S. Army'), when: t('May 2021 – Nov 2022', '2021.05 – 2022.11'), notes: [t('Sergeant, Unit Supply / Logistics Support')] },
     ],
   },
